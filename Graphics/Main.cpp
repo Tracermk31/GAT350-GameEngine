@@ -17,7 +17,7 @@ int main() {
     G_Engine().Initialize(SCREEN_WIDTH, SCREEN_HEIGHT);
 
     Scene scene;
-    scene.Load("Scenes/SceneReflect.json");
+    scene.Load("Scenes/SceneSkybox.json");
 
     // MAIN LOOP
 

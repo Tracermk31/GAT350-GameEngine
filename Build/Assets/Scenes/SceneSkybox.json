@@ -30,7 +30,37 @@
         {
           "type": "ModelComponent",
           "model": "Models/cube.obj",
-          "materials": [null, "Materials/skybox.instance.json"]
+          "materials": [ null, "Materials/skybox.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Sphere",
+      "type": "Actor",
+      "transform": {
+        "position": [ -1, 0, 0 ],
+        "scale": [ 0.5, 0.5, 0.5 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/sphere.obj",
+          "materials": [ null, "Materials/refraction.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Sphere",
+      "type": "Actor",
+      "transform": {
+        "position": [ 1, 0, 0 ],
+        "scale": [ 0.5, 0.5, 0.5 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/sphere.obj",
+          "materials": [ null, "Materials/reflection.instance.json" ]
         }
       ]
     }

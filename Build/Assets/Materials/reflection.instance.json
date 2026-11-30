@@ -2,7 +2,7 @@
 	"type": "MaterialInstance",
 	"material": "Materials/reflectionRefraction.material.json",
 	"textures": { "cubeMap": "Textures/Skybox/Tantolunden/cubemap.json" },
-	"tiling": [ 1.0, 1.0 ],
 	"shininess": 8.0,
-	"indexOfRefraction": 1.24
+	"indexOfRefraction": 1,
+	"interpolation": 0
 }

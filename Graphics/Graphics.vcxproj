@@ -203,7 +203,7 @@
     <ClInclude Include="Assets.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\Build\Assets\Materials\blank.instance.json" />
+    <None Include="..\Build\Assets\Materials\reflection.instance.json" />
     <None Include="..\Build\Assets\Materials\cubemap.material.json" />
     <None Include="..\Build\Assets\Materials\Falchion.instance.json" />
     <None Include="..\Build\Assets\Materials\FlightHelmet.instance.json" />
@@ -216,6 +216,7 @@
     <None Include="..\Build\Assets\Materials\phong.material.json" />
     <None Include="..\Build\Assets\Materials\phongDefault.material.json" />
     <None Include="..\Build\Assets\Materials\reflectionRefraction.material.json" />
+    <None Include="..\Build\Assets\Materials\refraction.instance.json" />
     <None Include="..\Build\Assets\Materials\skybox.instance.json" />
     <None Include="..\Build\Assets\Scenes\Scene.json" />
     <None Include="..\Build\Assets\Scenes\SceneReflect.json" />

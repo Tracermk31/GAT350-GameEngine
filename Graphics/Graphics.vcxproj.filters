@@ -80,10 +80,13 @@
     <None Include="..\Build\Assets\Scenes\SceneSkybox.json">
       <Filter>Assets\Scenes</Filter>
     </None>
-    <None Include="..\Build\Assets\Materials\blank.instance.json">
+    <None Include="..\Build\Assets\Materials\reflection.instance.json">
       <Filter>Assets\Materials</Filter>
     </None>
     <None Include="..\Build\Assets\Materials\reflectionRefraction.material.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\refraction.instance.json">
       <Filter>Assets\Materials</Filter>
     </None>
   </ItemGroup>
