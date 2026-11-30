@@ -2,5 +2,11 @@
 	"type": "material",
 	"vertexShader": "Shaders/cubemap.vert",
 	"fragmentShader": "Shaders/cubemap.frag",
-	"textures": [ "cubeMap" ]
+	"textures": [ "cubeMap" ],
+	"pipeline": {
+		"depthTest": true,
+		"depthWrite": false,
+		"cullMode": "front",
+		"depthCompare": "lessEqual"
+	}
 }

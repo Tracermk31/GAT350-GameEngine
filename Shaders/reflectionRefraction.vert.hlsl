@@ -15,6 +15,7 @@ cbuffer MaterialUniforms : register(MATERIAL_SLOT, VERTEX_UNIFORM_SPACE) {
 
 struct Input {
     float3 position : TEXCOORD0;
+    float2 texcoord : TEXCOORD1;
     float3 normal : TEXCOORD2;
 };
 
@@ -31,12 +32,12 @@ Output main(Input input) {
     output.uv = input.position;
     
     float3 worldPosition = mul(object.model, float4(input.position, 1.0f)).xyz;
-    float3 worldnormal = normalize(mul((float3x3) object.normalMatrix, input.normal));
+    float3 worldNormal = normalize(mul((float3x3) object.normalMatrix, input.normal));
     
     float3 viewDirection = normalize(worldPosition - frame.cameraPosition);
     
-    output.reflection = reflect(viewDirection, worldnormal);
-    output.refraction = refract(viewDirection, worldnormal, 1.0/ material.indexOfRefraction);
+    output.reflection = reflect(viewDirection, worldNormal);
+    output.refraction = refract(viewDirection, worldNormal, 1.0/ material.indexOfRefraction);
     
     output.position = mul(frame.viewProjection, float4(worldPosition, 1.0f));
     
