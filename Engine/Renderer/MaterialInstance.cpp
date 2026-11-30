@@ -55,6 +55,8 @@ namespace ChiefEngine {
 		JSON_READ_MEMBER(document, "tiling", m_data.tiling);
 		JSON_READ_MEMBER(document, "offset", m_data.offset);
 		JSON_READ_MEMBER(document, "shininess", m_data.shininess);
+		JSON_READ_MEMBER(document, "indexOfRefraction", m_data.indexOfRefraction);
+		JSON_READ_MEMBER(document, "interpolation", m_data.interpolation);
 
 		// textures by slot name: "textures": { "base_map": "textures/brick.png" }
 		if (JSON_HAS_BY_NAME(document, "textures")) {
@@ -84,8 +86,10 @@ namespace ChiefEngine {
 		// empty slots fall back to a default texture so the shader can always sample
 		std::vector<SDL_GPUTextureSamplerBinding> bindings;
 		bindings.reserve(m_textures.size());
-		for (const auto& texture : m_textures) {
-			const Texture& source = texture ? *texture : *m_material->GetDefaultTexture();
+		for (short slot = 0; slot < m_textures.size(); slot++) {
+			const auto& texture = m_textures[slot];
+			const Texture& source = texture ? *texture : *m_material->GetDefaultTexture(slot);
+
 			bindings.push_back({ source.GetGPUTexture(), source.GetGPUSampler() });
 		}
 
@@ -117,9 +121,15 @@ namespace ChiefEngine {
 		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
 		ImGui::ColorEdit3("Emissive Color", glm::value_ptr(m_data.emissiveColor));
 
+		ImGui::TextColored({ 0, 1, 0, 1 }, "UV Settings");
+		ImGui::Separator();
+		ImGui::SliderFloat("Normal Strength", &m_data.normalStrength, 0, 10);
 		ImGui::SliderFloat("Shininess", &m_data.shininess, 2, 256);
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 2, 256);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 2, 256);
+
+		ImGui::SliderFloat("Interpolation", &m_data.interpolation, 0, 1.0f);
+		ImGui::SliderFloat("Index of Refraction", &m_data.indexOfRefraction, 1.0f, 5);
 
 		ImGui::TextColored({ 0, 1, 0, 1 }, "Textures");
 		for (auto& texture : m_textures) {

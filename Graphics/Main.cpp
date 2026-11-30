@@ -3,12 +3,6 @@
 #include "Assets.h"
 #include "Engine.h"
 
-#include "Math/transform.h"
-
-#include "Renderer/Shader.h"
-#include "Renderer/Renderer.h"
-#include "Renderer/Pipeline.h"
-
 #include <memory>
 
 using namespace ChiefEngine;
@@ -23,7 +17,7 @@ int main() {
     G_Engine().Initialize(SCREEN_WIDTH, SCREEN_HEIGHT);
 
     Scene scene;
-    scene.Load("Scenes/Scene.json");
+    scene.Load("Scenes/SceneReflect.json");
 
     // MAIN LOOP
 

@@ -33,14 +33,23 @@ namespace ChiefEngine {
 		JSON_READ_MEMBER(document, "tiling", m_defaults.tiling);
 		JSON_READ_MEMBER(document, "offset", m_defaults.offset);
 		JSON_READ_MEMBER(document, "shininess", m_defaults.shininess);
+		JSON_READ_MEMBER(document, "indexOfRefraction", m_defaults.indexOfRefraction);
+		JSON_READ_MEMBER(document, "interpolation", m_defaults.interpolation);
 
 		// texture slots in sampler order, slot 0 = register(t0, space2)
 		JSON_READ_MEMBER(document, "textures", m_textureSlots);
 
-		m_defaultTexture = Resources().Get<Texture>("Textures/default.png", renderer);
-		if (!m_defaultTexture) {
-			std::cerr << "Could not load default texture for Material: " << filename << std::endl;
-			return false;
+		for (const auto& textureSlot : m_textureSlots) {
+			auto texture = (textureSlot == "normalMap") ? 
+				Resources().Get<Texture>("Textures/defaultNormal.png", renderer) : 
+				Resources().Get<Texture>("Textures/default.png", renderer);
+
+			if (!texture) {
+				std::cerr << "Could not load default texture for Material: " << filename << std::endl;
+				return false;
+			}
+
+			m_defaultTextures.push_back(texture);
 		}
 
 		// shaders

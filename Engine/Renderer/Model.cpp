@@ -176,6 +176,53 @@ namespace ChiefEngine {
 				}
 			}
 
+			// Specular
+			if (source->GetTexture(aiTextureType_SPECULAR, 0, &path) == AI_SUCCESS) {
+				// embedded textures (glb, some fbx) use paths like "*0" and aren't loaded from disk yet
+				if (path.C_Str()[0] == '*') {
+					std::cerr << "Embedded textures not supported yet: " << path.C_Str() << std::endl;
+				}
+				else {
+					std::string temp = directory + path.C_Str();
+					auto texture = Resources().Get<Texture>(temp, G_Engine().GetRenderer());
+					if (!instance.SetTexture("specularMap", texture)) {
+						std::cerr << "Material has no specularMap slot for texture: " << path.C_Str() << std::endl;
+					}
+				}
+			}
+
+			// Emissive
+			if (source->GetTexture(aiTextureType_EMISSION_COLOR, 0, &path) == AI_SUCCESS ||
+				source->GetTexture(aiTextureType_EMISSIVE, 0, &path) == AI_SUCCESS) {
+				// embedded textures (glb, some fbx) use paths like "*0" and aren't loaded from disk yet
+				if (path.C_Str()[0] == '*') {
+					std::cerr << "Embedded textures not supported yet: " << path.C_Str() << std::endl;
+				}
+				else {
+					std::string temp = directory + path.C_Str();
+					auto texture = Resources().Get<Texture>(temp, G_Engine().GetRenderer());
+					if (!instance.SetTexture("emissiveMap", texture)) {
+						std::cerr << "Material has no emissiveMap slot for texture: " << path.C_Str() << std::endl;
+					}
+				}
+			}
+
+			// Normal texture
+			if (source->GetTexture(aiTextureType_NORMAL_CAMERA, 0, &path) == AI_SUCCESS ||
+				source->GetTexture(aiTextureType_NORMALS, 0, &path) == AI_SUCCESS) {
+				// embedded textures (glb, some fbx) use paths like "*0" and aren't loaded from disk yet
+				if (path.C_Str()[0] == '*') {
+					std::cerr << "Embedded textures not supported yet: " << path.C_Str() << std::endl;
+				}
+				else {
+					std::string temp = directory + path.C_Str();
+					auto texture = Resources().Get<Texture>(temp, G_Engine().GetRenderer());
+					if (!instance.SetTexture("normalMap", texture)) {
+						std::cerr << "Material has no normalMap slot for texture: " << path.C_Str() << std::endl;
+					}
+				}
+			}
+
 			// print what was loaded for this slot
 			aiString name;
 			source->Get(AI_MATKEY_NAME, name);

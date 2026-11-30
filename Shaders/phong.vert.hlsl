@@ -9,10 +9,6 @@ cbuffer FrameUniforms : register(FRAME_SLOT, VERTEX_UNIFORM_SPACE) {
     Frame frame;
 }
 
-cbuffer LightUniforms : register(LIGHT_SLOT, VERTEX_UNIFORM_SPACE) {
-    Lighting lights;    
-}
-
 cbuffer MaterialUniforms : register(MATERIAL_SLOT, VERTEX_UNIFORM_SPACE) {
     Material material;
 }
@@ -27,9 +23,9 @@ struct Input {
 struct Output {
     float4 position : SV_Position;
     float2 uv : TEXCOORD0;
-    float3 normal : TEXCOORD001;
-    float3 tangent : TEXCOORD002;
-    float3 worldPosition : TEXCOORD003;
+    float3 normal : TEXCOORD1;
+    float3 tangent : TEXCOORD2;
+    float3 worldPosition : TEXCOORD3;
 };
 
 Output main(Input input) {

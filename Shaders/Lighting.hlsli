@@ -13,10 +13,14 @@ struct Material {
     float shininess;
     
     float3 emissiveColor;
-    float padding;
+    float normalStrength;
     
 	float2 uvTiling;
 	float2 offset;
+    
+    float indexOfRefraction;
+    float interpolation;
+    float2 padding;
 };
 
 struct Light {

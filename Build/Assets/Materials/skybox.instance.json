@@ -1,0 +1,5 @@
+{
+	"type": "MaterialInstance",
+	"material": "Materials/cubemap.material.json",
+	"textures": { "cubeMap": "Textures/Skybox/Tantolunden/cubemap.json" }
+}

@@ -1,0 +1,53 @@
+{
+  "actors": [
+    {
+      "name": "Camera",
+      "type": "Actor",
+      "tag": "Camera",
+      "active": true,
+      "transform": {
+        "position": [ 0, 0, 1 ],
+        "scale": [ 1, 1, 1 ]
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "fov": 70,
+          "nearPlane": 0.001,
+          "farPlane": 500
+        },
+        {
+          "type": "CameraControllerComponent",
+          "cameraSpeed": 1.0,
+          "sensitivity": 0.4
+        }
+      ]
+    },
+    {
+      "name": "Skybox",
+      "type": "Actor",
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/cube.obj",
+          "materials": [ null, "Materials/skybox.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Sphere",
+      "type": "Actor",
+      "transform": {
+        "position": [ 0, 0, 0 ],
+        "scale": [ 0.5, 0.5, 0.5 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/sphere.obj",
+          "materials": [ null, "Materials/blank.instance.json" ]
+        }
+      ]
+    }
+  ]
+}

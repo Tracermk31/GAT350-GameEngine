@@ -1,7 +1,7 @@
 {
 	"type": "MaterialInstance",
 	"material": "Materials/phong.material.json",
-	"tiling": [ 10.0, 10.0 ],
+	"tiling": [ 1.0, 1.0 ],
 	"emissiveColor": [ 1.0, 1.0, 1.0 ],
 	"shininess": 8.0,
 	"textures": {

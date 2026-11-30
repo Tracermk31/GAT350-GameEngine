@@ -19,6 +19,9 @@
     <Filter Include="Assets\Materials">
       <UniqueIdentifier>{065263e9-4aa1-470b-9a51-2dd724b19102}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Assets\Cubemaps">
+      <UniqueIdentifier>{b7d9d0b4-207b-45de-bf6b-cdea15a71fb6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Assets.h">
@@ -54,6 +57,33 @@
       <Filter>Assets\Materials</Filter>
     </None>
     <None Include="..\Build\Assets\Materials\ogre.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\Build\Assets\Textures\Skybox\Tantolunden\cubemap.json">
+      <Filter>Assets\Cubemaps</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\FlightHelmet.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\Build\Assets\Scenes\SceneReflect.json">
+      <Filter>Assets\Scenes</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\phongDefault.material.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\cubemap.material.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\skybox.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\Build\Assets\Scenes\SceneSkybox.json">
+      <Filter>Assets\Scenes</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\blank.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\Build\Assets\Materials\reflectionRefraction.material.json">
       <Filter>Assets\Materials</Filter>
     </None>
   </ItemGroup>

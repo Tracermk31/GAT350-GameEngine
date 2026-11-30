@@ -203,7 +203,10 @@
     <ClInclude Include="Assets.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\Build\Assets\Materials\blank.instance.json" />
+    <None Include="..\Build\Assets\Materials\cubemap.material.json" />
     <None Include="..\Build\Assets\Materials\Falchion.instance.json" />
+    <None Include="..\Build\Assets\Materials\FlightHelmet.instance.json" />
     <None Include="..\Build\Assets\Materials\ground.instance.json" />
     <None Include="..\Build\Assets\Materials\lava.instance.json" />
     <None Include="..\Build\Assets\Materials\MarthClothesArmor.instance.json" />
@@ -211,7 +214,13 @@
     <None Include="..\Build\Assets\Materials\multiTexture.material.json" />
     <None Include="..\Build\Assets\Materials\ogre.instance.json" />
     <None Include="..\Build\Assets\Materials\phong.material.json" />
+    <None Include="..\Build\Assets\Materials\phongDefault.material.json" />
+    <None Include="..\Build\Assets\Materials\reflectionRefraction.material.json" />
+    <None Include="..\Build\Assets\Materials\skybox.instance.json" />
     <None Include="..\Build\Assets\Scenes\Scene.json" />
+    <None Include="..\Build\Assets\Scenes\SceneReflect.json" />
+    <None Include="..\Build\Assets\Scenes\SceneSkybox.json" />
+    <None Include="..\Build\Assets\Textures\Skybox\Tantolunden\cubemap.json" />
     <None Include="..\Tools\compile_shaders.bat" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

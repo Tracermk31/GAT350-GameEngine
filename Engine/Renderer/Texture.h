@@ -8,9 +8,19 @@
 namespace ChiefEngine {
 	class Texture : public Resource {
 	public:
+		enum class TextureType {
+			TEXTURE_2D,
+			CUBE
+		};
+
 		~Texture();
 
 		bool Load(const std::string& filename, const class Renderer& renderer);
+
+		bool Load2D(const std::string& filename, const class Renderer& renderer);
+		bool LoadCubeMap(const std::string& filename, const class Renderer& renderer);
+
+		TextureType GetType() const { return m_type; }
 
 		uint32_t GetWidth() const { return m_width; }
 		uint32_t GetHeight() const { return m_height; }
@@ -24,6 +34,14 @@ namespace ChiefEngine {
 
 		friend class Renderer;
 	private:
+		SDL_Surface* LoadSurface(const std::string& filename);
+
+		bool CreateGPUTexture(const SDL_GPUTextureCreateInfo& createInfo);
+		bool UploadTextureData(const std::vector<SDL_Surface*>& surfaces);
+		bool CreateSampler();
+
+		TextureType m_type{ TextureType::TEXTURE_2D };
+
 		uint32_t m_width{ 0 };
 		uint32_t m_height{ 0 };
 
