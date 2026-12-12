@@ -5,6 +5,11 @@
 namespace ChiefEngine {
 	class CameraComponent : public RendererComponent {
 	public:
+		enum class ProjectionType {
+			PERSPECTIVE,
+			ORTHOGRAPHIC
+		};
+
 		CLASS_PROTOTYPE(CameraComponent)
 
 		void Start() override;
@@ -23,9 +28,15 @@ namespace ChiefEngine {
 
 		glm::vec3 m_forward{ 0.0 };
 
-		float m_aspectRatio{ 16.0f / 10.0f };
+		float m_aspectRatio{ 0.0f };
+
 		float m_fov{ 70.0f };
+
+		float m_size{ 5.0f };
+
 		float m_nearPlane{ 0.001f };
 		float m_farPlane{ 300.0f };
+
+		ProjectionType m_projectionType = ProjectionType::PERSPECTIVE;
 	};
 }

@@ -5,7 +5,10 @@
 #include <SDL3/SDL.h>
 #include <string>
 
+
 namespace ChiefEngine {
+	class Renderer;
+
 	class Texture : public Resource {
 	public:
 		enum class TextureType {
@@ -15,10 +18,12 @@ namespace ChiefEngine {
 
 		~Texture();
 
-		bool Load(const std::string& filename, const class Renderer& renderer);
+		bool Create(uint32_t textureWidth, uint32_t textureHeight, SDL_GPUTextureFormat textureFormat, SDL_GPUTextureUsageFlags usageFlags, const Renderer& renderer);
 
-		bool Load2D(const std::string& filename, const class Renderer& renderer);
-		bool LoadCubeMap(const std::string& filename, const class Renderer& renderer);
+		bool Load(const std::string& filename, const Renderer& renderer);
+
+		bool Load2D(const std::string& filename, const Renderer& renderer);
+		bool LoadCubeMap(const std::string& filename, const Renderer& renderer);
 
 		TextureType GetType() const { return m_type; }
 
@@ -32,7 +37,7 @@ namespace ChiefEngine {
 
 		void UpdateGui() override;
 
-		friend class Renderer;
+		friend Renderer;
 	private:
 		SDL_Surface* LoadSurface(const std::string& filename);
 

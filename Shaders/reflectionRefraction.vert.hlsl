@@ -37,7 +37,7 @@ Output main(Input input) {
     float3 viewDirection = normalize(worldPosition - frame.cameraPosition);
     
     output.reflection = reflect(viewDirection, worldNormal);
-    output.refraction = refract(viewDirection, worldNormal, 1.0/ material.indexOfRefraction);
+    output.refraction = refract(viewDirection, worldNormal, 1.0/ material.floatParameters[0]);
     
     output.position = mul(frame.viewProjection, float4(worldPosition, 1.0f));
     

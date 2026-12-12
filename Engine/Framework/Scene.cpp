@@ -55,8 +55,14 @@ namespace ChiefEngine {
 	void Scene::Draw(const Renderer& renderer) {
 		FrameUniform frameUniform{};
 
-		auto camera = GetActorByTag("Camera");
-		if (camera) {
+		frameUniform.time = G_Engine().GetTime().getTime();
+
+		auto cameras = GetActorsByTag("Camera");
+		for (auto& camera : cameras) {
+			if (!camera->IsActive()) {
+				continue;
+			}
+
 			auto cameraComponent = camera->GetComponent<CameraComponent>();
 			if (cameraComponent) {
 				frameUniform.cameraPosition = camera->GetTransform().position;
@@ -66,8 +72,11 @@ namespace ChiefEngine {
 
 				renderer.SetVertexUniform(UniformSlot::FRAME, &frameUniform, sizeof(frameUniform));
 				renderer.SetFragmentUniform(UniformSlot::FRAME, &frameUniform, sizeof(frameUniform));
+
+				break;
 			}
 		}
+
 		LightUniform lightUniform{};
 		lightUniform.ambient = m_ambientLight;
 

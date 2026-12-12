@@ -24,7 +24,7 @@ Output main(Input input) {
     float3 reflectionColor = cubemap_texture.Sample(cubemap_sampler, input.reflection).rgb;
     float3 refractionColor = cubemap_texture.Sample(cubemap_sampler, input.refraction).rgb;
     
-    output.cubemapSample = float4(lerp(reflectionColor, refractionColor, material.interpolation), 1.0f);
+    output.cubemapSample = float4(lerp(reflectionColor, refractionColor, material.floatParameters[1]), 1.0f);
     
     return output;
 }

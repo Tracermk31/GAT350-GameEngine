@@ -33,8 +33,9 @@ namespace ChiefEngine {
 		JSON_READ_MEMBER(document, "tiling", m_defaults.tiling);
 		JSON_READ_MEMBER(document, "offset", m_defaults.offset);
 		JSON_READ_MEMBER(document, "shininess", m_defaults.shininess);
-		JSON_READ_MEMBER(document, "indexOfRefraction", m_defaults.indexOfRefraction);
-		JSON_READ_MEMBER(document, "interpolation", m_defaults.interpolation);
+		JSON_READ_MEMBER(document, "indexOfRefraction", m_defaults.floatParamaters[0]);
+		JSON_READ_MEMBER(document, "interpolation", m_defaults.floatParamaters[1]);
+		JSON_READ_MEMBER(document, "brightness", m_defaults.floatParamaters[2]);
 
 		// texture slots in sampler order, slot 0 = register(t0, space2)
 		JSON_READ_MEMBER(document, "textures", m_textureSlots);

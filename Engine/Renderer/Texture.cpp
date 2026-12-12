@@ -21,6 +21,36 @@ namespace ChiefEngine {
 		}
 	}
 
+	bool Texture::Create(uint32_t textureWidth, uint32_t textureHeight, SDL_GPUTextureFormat textureFormat, SDL_GPUTextureUsageFlags usageFlags, const Renderer& renderer) {
+		m_gpuDevice = renderer.GetGPUDevice();
+		m_type = TextureType::TEXTURE_2D;
+		m_width = textureWidth;
+		m_height = textureHeight;
+
+		SDL_GPUTextureCreateInfo textureInfo{
+			.type = SDL_GPU_TEXTURETYPE_2D,
+			.format = textureFormat,
+			.usage = usageFlags,
+			.width = textureWidth,
+			.height = textureHeight,
+			.layer_count_or_depth = 1,
+			.num_levels = 1,
+			.sample_count = SDL_GPU_SAMPLECOUNT_1
+		};
+
+		m_gpuTexture = SDL_CreateGPUTexture(m_gpuDevice, &textureInfo);
+		if (m_gpuTexture == nullptr) {
+			std::cerr << "Could not create texture!\n";
+			return false;
+		}
+
+		if (usageFlags & SDL_GPU_TEXTUREUSAGE_SAMPLER) {
+			CreateSampler();
+		}
+
+		return true;
+	}
+
 	bool Texture::Load(const std::string& filename, const Renderer& renderer) {
 		if (GetFileExtension(filename) == ".json") {
 			return LoadCubeMap(filename, renderer);

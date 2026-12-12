@@ -134,15 +134,18 @@
   <ItemGroup>
     <FxCompile Include="cubemap.frag.hlsl" />
     <FxCompile Include="cubemap.vert.hlsl" />
+    <FxCompile Include="fullscreen.vert.hlsl" />
     <FxCompile Include="multiTexture.frag.hlsl" />
     <FxCompile Include="phong.frag.hlsl" />
     <FxCompile Include="phong.vert.hlsl" />
     <FxCompile Include="phongDefault.frag.hlsl" />
+    <FxCompile Include="postProcess.frag.hlsl" />
     <FxCompile Include="reflectionRefraction.vert.hlsl" />
     <FxCompile Include="reflectionRefraction.frag.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Uniforms.hlsli" />
+    <None Include="Utilities.hlsli" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

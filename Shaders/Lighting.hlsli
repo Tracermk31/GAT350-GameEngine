@@ -6,6 +6,10 @@
 
 #define MAX_LIGHTS          8
 
+static const uint GRAYSCALE = 1, INVERT = 2, TINT = 4,
+                  GRAIN = 8, SCANLINE = 16, VIGNETTE = 32,
+                  POSTERIZE = 64, PIXELATE = 128, WAVE = 256;
+
 struct Material {
     float4 baseColor;
     
@@ -18,9 +22,9 @@ struct Material {
 	float2 uvTiling;
 	float2 offset;
     
-    float indexOfRefraction;
-    float interpolation;
-    float2 padding;
+    float4 floatParameters;
+    
+    int4 intParameters;
 };
 
 struct Light {

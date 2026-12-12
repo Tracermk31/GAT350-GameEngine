@@ -55,8 +55,9 @@ namespace ChiefEngine {
 		JSON_READ_MEMBER(document, "tiling", m_data.tiling);
 		JSON_READ_MEMBER(document, "offset", m_data.offset);
 		JSON_READ_MEMBER(document, "shininess", m_data.shininess);
-		JSON_READ_MEMBER(document, "indexOfRefraction", m_data.indexOfRefraction);
-		JSON_READ_MEMBER(document, "interpolation", m_data.interpolation);
+		JSON_READ_MEMBER(document, "indexOfRefraction", m_data.floatParamaters[0]);
+		JSON_READ_MEMBER(document, "interpolation", m_data.floatParamaters[1]);
+		JSON_READ_MEMBER(document, "brightness", m_data.floatParamaters[2]);
 
 		// textures by slot name: "textures": { "base_map": "textures/brick.png" }
 		if (JSON_HAS_BY_NAME(document, "textures")) {
@@ -128,8 +129,21 @@ namespace ChiefEngine {
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 2, 256);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 2, 256);
 
-		ImGui::SliderFloat("Interpolation", &m_data.interpolation, 0, 1.0f);
-		ImGui::SliderFloat("Index of Refraction", &m_data.indexOfRefraction, 1.0f, 5);
+		ImGui::SliderFloat("Index of Refraction", &m_data.floatParamaters[0], 1.0f, 5);
+		ImGui::SliderFloat("Interpolation", &m_data.floatParamaters[1], 0, 1.0f);
+		ImGui::SliderFloat("Brightness", &m_data.floatParamaters[2], 0.0f, 10);
+
+		ImGui::TextColored({ 0, 1, 0, 1 }, "Post Process Settings");
+		ImGui::Separator();
+		ImGui::CheckboxFlags("Grayscale", &m_data.intParameters[0], (uint32_t)PostProcess::GRAYSCALE);
+		ImGui::CheckboxFlags("Invert", &m_data.intParameters[0], (uint32_t)PostProcess::INVERT);
+		ImGui::CheckboxFlags("Tint", &m_data.intParameters[0], (uint32_t)PostProcess::TINT);
+		ImGui::CheckboxFlags("Grain", &m_data.intParameters[0], (uint32_t)PostProcess::GRAIN);
+		ImGui::CheckboxFlags("Scanline", &m_data.intParameters[0], (uint32_t)PostProcess::SCANLINE);
+		ImGui::CheckboxFlags("Vignette", &m_data.intParameters[0], (uint32_t)PostProcess::VIGNETTE);
+		ImGui::CheckboxFlags("Posterize", &m_data.intParameters[0], (uint32_t)PostProcess::POSTERIZE);
+		ImGui::CheckboxFlags("Pixelate", &m_data.intParameters[0], (uint32_t)PostProcess::PIXELATE);
+		ImGui::CheckboxFlags("Wave", &m_data.intParameters[0], (uint32_t)PostProcess::WAVE);
 
 		ImGui::TextColored({ 0, 1, 0, 1 }, "Textures");
 		for (auto& texture : m_textures) {

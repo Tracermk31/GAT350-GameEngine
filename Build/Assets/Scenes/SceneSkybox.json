@@ -1,13 +1,11 @@
 {
   "actors": [
     {
-      "name": "Camera",
+      "name": "PlayerCamera",
       "type": "Actor",
       "tag": "Camera",
-      "active": true,
       "transform": {
-        "position": [ 0, 0, 1 ],
-        "scale": [ 1, 1, 1 ]
+        "position": [ 0, 0, 1 ]
       },
       "components": [
         {
@@ -20,6 +18,24 @@
           "type": "CameraControllerComponent",
           "cameraSpeed": 1.0,
           "sensitivity": 0.4
+        }
+      ]
+    },
+    {
+      "name": "CameraA",
+      "type": "Actor",
+      "tag": "Camera",
+      "active": false,
+      "transform": {
+        "position": [ 0, 5, 0 ],
+        "rotation" : [-90, 0, 0]
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "fov": 70,
+          "nearPlane": 0.001,
+          "farPlane": 500
         }
       ]
     },

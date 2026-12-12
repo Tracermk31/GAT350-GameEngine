@@ -1,0 +1,8 @@
+{
+	"type": "MaterialInstance",
+	"material": "Materials/postprocess.material.json",
+	"brightness": 1.25,
+	"textures": {
+		"baseMap": "renderTexture"
+	}
+}

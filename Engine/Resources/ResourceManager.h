@@ -19,6 +19,19 @@ namespace ChiefEngine {
 			requires std::derived_from<T, Resource>
 		resource_t<T> GetWithID(const std::string& id, const std::string& name, Args&& ... args);
 
+		bool AddResource(const std::string& name, const resource_t<Resource>& resource) {
+			auto iterator = m_resources.find(name);
+			if (iterator != m_resources.end()) {
+				std::cout << "Resource already exists: " << name << std::endl;
+				return false;
+			}
+
+			resource->SetName(name);
+
+			m_resources[name] = resource;
+			return true;
+		}
+
 		const auto& GetAll() { return m_resources; }
 		void Clear() { m_resources.clear(); }
 	private:

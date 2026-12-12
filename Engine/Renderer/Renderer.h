@@ -32,6 +32,9 @@ namespace ChiefEngine {
 
 			bool BeginFrame();
 			bool EndFrame();
+
+			void BeginRenderPass();
+			void BeginRenderPass(Texture& colorTexture, Texture& depthTexture);
 			void EndRenderPass();
 
 			void SetColor(Uint8 red, Uint8 green, Uint8 blue, Uint8 alpha = 255) const;

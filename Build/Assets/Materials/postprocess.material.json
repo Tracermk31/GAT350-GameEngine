@@ -1,0 +1,11 @@
+{
+	"type": "material",
+	"vertexShader": "Shaders/fullscreen.vert",
+	"fragmentShader": "Shaders/postprocess.frag",
+	"textures": [ "baseMap" ],
+	"pipeline": {
+		"depthTest": false,
+		"depthWrite": false,
+		"cullMode": "none"
+	}
+}

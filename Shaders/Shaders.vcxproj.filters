@@ -56,9 +56,18 @@
     <FxCompile Include="reflectionRefraction.frag.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
+    <FxCompile Include="fullscreen.vert.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="postProcess.frag.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="Uniforms.hlsli">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="Utilities.hlsli">
       <Filter>Shaders</Filter>
     </None>
   </ItemGroup>

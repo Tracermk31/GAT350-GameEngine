@@ -5,6 +5,9 @@
 
 #include <memory>
 
+#define POST_PROCESS
+//#define RENDER_TO_TEXTURE
+
 using namespace ChiefEngine;
 
 const float SCREEN_WIDTH = 2560.0f;
@@ -16,8 +19,19 @@ int main() {
     // INITIALIZATION
     G_Engine().Initialize(SCREEN_WIDTH, SCREEN_HEIGHT);
 
+    Renderer& renderer = G_Engine().GetRenderer();
+    Editor& editor = G_Engine().GetEditor();
+
+    auto colorTexture = std::make_shared<Texture>();
+    colorTexture->Create((uint32_t)renderer.getWindowWidth(), (uint32_t)renderer.getWindowHeight(), SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM, SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER, G_Engine().GetRenderer());
+
+    Resources().AddResource("renderTexture", colorTexture);
+
+    auto depthTexture = std::make_shared<Texture>();
+    depthTexture->Create((uint32_t)renderer.getWindowWidth(), (uint32_t)renderer.getWindowHeight(), SDL_GPU_TEXTUREFORMAT_D32_FLOAT, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER, G_Engine().GetRenderer());
+
     Scene scene;
-    scene.Load("Scenes/SceneSkybox.json");
+    scene.Load("Scenes/Scene.json");
 
     // MAIN LOOP
 
@@ -28,7 +42,7 @@ int main() {
         // UPDATE
 
         while (SDL_PollEvent(&event)) {
-            G_Engine().GetEditor().ProcessEvent(event);
+            editor.ProcessEvent(event);
             if (event.type == SDL_EVENT_QUIT) {
                 running = false;
             }
@@ -45,18 +59,60 @@ int main() {
         scene.Update(dt);
 
         // EDITOR
-        G_Engine().GetEditor().BeginFrame();
-        G_Engine().GetEditor().Update(scene);
+        editor.BeginFrame();
+        editor.Update(scene);
 
-        // RENDER
-        G_Engine().GetRenderer().BeginFrame();
+        // RENDER        
+#ifdef RENDER_TO_TEXTURE
+        if (renderer.BeginFrame()) {
+            // Render To Texture
+            scene.GetActorByName("PlayerCamera")->SetActive(false);
+            scene.GetActorByName("CameraA")->SetActive(true);
+            scene.GetActorByName("Ground")->SetActive(false);
 
-        scene.Draw(G_Engine().GetRenderer());
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
 
-        G_Engine().GetRenderer().EndRenderPass();
-        G_Engine().GetEditor().Draw(G_Engine().GetRenderer());
+            // Render To Screen
+            scene.GetActorByName("PlayerCamera")->SetActive(true);
+            scene.GetActorByName("CameraA")->SetActive(false);
+            scene.GetActorByName("Ground")->SetActive(true);
 
-        G_Engine().GetRenderer().EndFrame();
+            renderer.BeginRenderPass();
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            editor.Draw(renderer);
+            renderer.EndFrame();
+        }
+#elif defined(POST_PROCESS)
+        if (renderer.BeginFrame()) {
+            // Render To Texture
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            // Render To Screen
+            renderer.BeginRenderPass();
+            scene.GetActorByName("Fullscreen")->Draw(renderer);
+            renderer.EndRenderPass();
+
+            editor.Draw(renderer);
+            renderer.EndFrame();
+        }
+#else
+        if (renderer.BeginFrame()) {
+            renderer.BeginRenderPass();
+
+            scene.Draw(renderer);
+
+            renderer.EndRenderPass();
+            editor.Draw(renderer);
+
+            renderer.EndFrame();
+        }
+#endif
     }
 
     // SHUTDOWN

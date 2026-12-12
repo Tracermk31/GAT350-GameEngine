@@ -1,11 +1,9 @@
 {
 	"type": "MaterialInstance",
-	"material": "Materials/multiTexture.material.json",
-	"tiling": [ 1.0, 1.0 ],
+	"material": "Materials/phong.material.json",
+	"tiling": [ 10.0, 10.0 ],
 	"shininess": 8.0,
 	"textures": {
-		"baseMapOne": "Textures/rock.png",
-		"baseMapTwo": "Textures/grass.png",
-		"baseMapBlend": "Textures/blend.png"
+		"baseMap": "Textures/rock.png"
 	}
 }

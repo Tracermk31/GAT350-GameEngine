@@ -13,6 +13,8 @@ struct Output {
 
 Output main(Input input) {
     Output output;
+    
     output.cubemapSample = cubemap_texture.Sample(cubemap_sampler, input.uv);
+    
     return output;
 }
